@@ -10,6 +10,21 @@
   "postUpdateOptions": ["gomodTidy"],
   // Pin and maintain image/action digests so build inputs cannot be swapped under a mutable tag.
   "pinDigests": true,
+  // Ignore the commits pushed by the `renovate-post-upgrade` GitHub Action (running
+  // `make generate`/`make tidy`) when detecting whether a branch was manually edited.
+  // Otherwise, Renovate would treat the branch as modified and stop updating the PR.
+  gitIgnoredAuthors: [
+    '41898282+github-actions[bot]@users.noreply.github.com',
+  ],
+  "customManagers": [
+    {
+      // Generic detection of container images in images.yaml via container registry.
+      "customType": "regex",
+      "fileMatch": ["^imagevector\/images.yaml$"],
+      "matchStrings": ["\\s+repository:\\s+(?<depName>.*?)\\n\\s+tag:\\s+[\"]?(?<currentValue>.*?)[\"]?\\n"],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "separateMinorPatch": true,
   "packageRules": [
     {
@@ -53,5 +68,9 @@
       ],
       "enabled": false
     }
+  ],
+  // The following list of dependencies to ignore is updated by `make generate`.
+  // DO NOT EDIT THIS SECTION MANUALLY.
+  ignoreDeps: [
   ]
 }

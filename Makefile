@@ -125,4 +125,4 @@ test-clean:
 verify: check format test sast
 
 .PHONY: verify-extended
-verify-extended: check-generate check format test-cov test-clean sast-report
+verify-extended: check-generate check format test test-cov test-clean sast-report
